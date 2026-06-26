@@ -1,0 +1,25 @@
+
+/start:
+   mahsus tahalus yozing
+
+   users | settings
+
+users:
+    username: Ayol
+    username : Ayol
+    username : Ayol
+    username : Ayol
+    username : Erkak
+    username : Erkak
+    username : None
+
+receiver_id : salom
+
+sender_id : salom
+
+settings:
+    gender
+
+gender:
+    Ayol | Erkak
+

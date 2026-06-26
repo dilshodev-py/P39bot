@@ -1,0 +1,61 @@
+version: "v5.1.4"
+
+
+
+services:
+  db:
+    image: postgres:alpine
+    container_name: p39_db
+    restart: always
+    environment:
+       POSTGRES_PASSWORD: 1
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  bot:
+    build:
+      context: .
+      dockerfile: docker_file_bot/Dockerfile
+    image: p39_bot:alpine
+    container_name: p39_con
+    restart: always
+    depends_on:
+      - db
+
+  web:
+    build:
+      context: .
+      dockerfile: docker_file_web/Dockerfile
+    image: p39_web:alpine
+    container_name: p39_web_con
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+  redis:
+    image: redis:alpine
+    container_name: redis_server
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: >
+      redis-server 
+      --requirepass MySecurePassword123 
+      --appendonly yes 
+      --loglevel warning
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "-a", "MySecurePassword123", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  pg_data:
+  redis_data:
+    driver: local

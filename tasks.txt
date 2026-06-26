@@ -1,0 +1,15 @@
+
+
+
+
+
+login | register
+
+1. register bosilsa forma to'ldirlsin va uni database ga saqlasin (phone_number oldin ishtirok etilmaganini tekshirish kerak)
+2. login bosilsa login malumotlari so'ralsin
+    to'g'ri bulsa hush kelibsiz
+    xato bulsa login malumotlar xato qayta urunib kuring desin
+
+
+
+docker compose

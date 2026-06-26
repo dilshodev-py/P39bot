@@ -1,0 +1,11 @@
+sqlalchemy:
+    model qurish o'rganamiz (make field)
+    alembic (migrations)
+
+    select + sqlalchemy (3 ta dan misol)
+    insert + sqlalchemy (3 ta dan misol)
+    delete + sqlalchemy (3 ta dan misol)
+    update + sqlalchemy (3 ta dan misol)
+
+
+
